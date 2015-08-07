@@ -1,4 +1,4 @@
-`mixpanel-csharp` provides a set of configuration options. Configuration is done using [`MixpanelConfig`](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/MixpanelConfig.cs) class. 
+`mixpanel-csharp` works well out of the box but it also provides a set of configuration options. Configuration is done using [`MixpanelConfig`](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/MixpanelConfig.cs) class. 
 ## Ways to configure
 You can set configuration options in two ways:
 #### Global config
