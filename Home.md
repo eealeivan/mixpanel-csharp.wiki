@@ -131,5 +131,4 @@ And another to `http://api.mixpanel.com/engage/`:
     }
   }
 ]
-```
-You can send up to 50 message in one batch. 
+``` 
