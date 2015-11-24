@@ -11,8 +11,11 @@ Mostly you will use a first option because `token` is a required property for al
 IMixpanelClient mc = MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
 ```
 Notice that `mc` is of type [`IMixpanelClient`](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/IMixpanelClient.cs). It's often better to use interface which allows to have loose coupling and test code more easily.
+
+> If you use portable build then you will need to configure [JSON converter](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#json-serializer) and [HTTP POST method](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#http-post-method) yourself, because there are no suitable built in cross-platform functionality for that. Please check [Configuration](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration) page for details.
+
 ####Configuration
-This step is optional. Default JSON serializer in `mixpanel-csharp` is [`JavaScriptSerializer`](https://msdn.microsoft.com/en-us/library/system.web.script.serialization.javascriptserializer(v=vs.110).aspx). It was chosen to keep `mixpanel-csharp` dependency free and it's **highly recommended** to substitute it with something more appropriate. In this example we will use Json.NET:
+Default JSON serializer for non-portable builds in `mixpanel-csharp` is [`JavaScriptSerializer`](https://msdn.microsoft.com/en-us/library/system.web.script.serialization.javascriptserializer(v=vs.110).aspx). It was chosen to keep `mixpanel-csharp` dependency free and it's **highly recommended** to substitute it with something more appropriate. In this example we will use Json.NET:
 ```csharp
 MixpanelConfig.Global.SerializeJsonFn = JsonConvert.SerializeObject;
 ```
@@ -23,7 +26,7 @@ private static readonly Logger MixpanelLogger = LogManager.GetLogger("Mixpanel")
 MixpanelConfig.Global.ErrorLogFn = 
     (message, exception) => MixpanelLogger.Error(exception, message);
 ``` 
-That's enough for initial configuration. Read more at [_Configuration_ wiki page](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration).
+Read more at [Configuration wiki page](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration).
 ####Send messages to Mixpanel
 For each message type there is a set of methods. The most simple option is to send a message immediately:
 ```csharp
