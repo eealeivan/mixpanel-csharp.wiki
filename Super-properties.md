@@ -1,20 +1,12 @@
 Sometimes you need to add some properties to every message that is sent to Mixpanel. In such case you can use _Super Properties_. 
 ##Provide super properties to MixpanelClient
-You can pass super properties object to `MixpanelClient` constructor or use `SetSuperProperties` method:
+Use `MixpanelClient` constructor to set super properties:
 ```csharp
-// Constructor
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc", superProperties: new 
 {
     DistinctId = "12345",
     ClientVersion = "1.5"
 });
-
-// SetSuperProperties method
-mc.SetSuperProperties(new 
-{
-    DistinctId = "12345",
-    ClientVersion = "1.5"
-})
 ```
 Super properties object is parsed using the same rules as [message data](https://github.com/eealeivan/mixpanel-csharp/wiki/Message-data) passed to other methods.
 
