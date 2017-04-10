@@ -1,5 +1,5 @@
-##Getting started
-####Create an instance of MixpanelClient
+## Getting started
+#### Create an instance of MixpanelClient
 There are two constructors in [`MixpanelClient`](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/MixpanelClient.cs) class:
 ```csharp
 MixpanelClient(string token, MixpanelConfig config = null, object superProperties = null)
@@ -14,7 +14,7 @@ Notice that `mc` is of type [`IMixpanelClient`](https://github.com/eealeivan/mix
 
 > If you use portable build then you will need to configure [JSON converter](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#json-serializer) and [HTTP POST method](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#http-post-method) yourself, because there are no suitable built in cross-platform functionality for that. Please check [Configuration](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration) page for details.
 
-####Configuration
+#### Configuration
 Default JSON serializer for non-portable builds in `mixpanel-csharp` is [`JavaScriptSerializer`](https://msdn.microsoft.com/en-us/library/system.web.script.serialization.javascriptserializer(v=vs.110).aspx). It was chosen to keep `mixpanel-csharp` dependency free and it's **highly recommended** to substitute it with something more appropriate. In this example we will use Json.NET:
 ```csharp
 MixpanelConfig.Global.SerializeJsonFn = JsonConvert.SerializeObject;
@@ -27,7 +27,7 @@ MixpanelConfig.Global.ErrorLogFn =
     (message, exception) => MixpanelLogger.Error(exception, message);
 ``` 
 Read more at [Configuration wiki page](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration).
-####Send messages to Mixpanel
+#### Send messages to Mixpanel
 For each message type there is a set of methods. The most simple option is to send a message immediately:
 ```csharp
 await mc.TrackAsync("Level Complete", new 
