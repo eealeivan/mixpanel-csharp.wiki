@@ -1,15 +1,15 @@
 There are separate methods for all Mixpanel message types. For each message type there is in turn set of methods that allows you to do different stuff.
 
-##Method types
-####Send message immediately 
+## Method types
+#### Send message immediately 
 You pass message data and it will immediately send it to Mixpanel. There a synchronous and asynchronous options. The return type is `bool` which indicates if everything went well or not. If return value is `false` that can mean different things: For example, that there was a validation error, or that something failed in `mixpanel-scharp`, or that Mixpanel returned `0` instead of `1` in response. Add [error logging](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#error-logging) or use _Test_ methods for better control.
-####Retrieve a message instance 
+#### Retrieve a message instance 
 You pass message data and receive a generated [message object](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/MixpanelMessage.cs) that is ready to be serialized and sent to Mixpanel. 
-####Test a message 
+#### Test a message 
 You pass a message data and receive an [object](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/MixpanelMessageTest.cs) that contains all steps of building a message: message data presented as `IDictionary<string, object>`, data serialized as JSON, JSON encoded as Base64 and exception details if there was some error.
 
-##Methods
-####Track
+## Methods
+#### Track
 ```csharp
 bool Track(string @event, object properties)
 bool Track(string @event, object distinctId, object properties)
@@ -45,7 +45,7 @@ JSON that will be sent to `http://api.mixpanel.com/track/`:
   }
 }
 ```
-####Alias
+#### Alias
 ```csharp
 bool Alias(object distinctId, object alias)
 Task<bool> AliasAsync(object distinctId, object alias)
@@ -68,7 +68,7 @@ JSON that will be sent to ```http://api.mixpanel.com/track/```:
     }
 }
 ```
-####People Set
+#### People Set
 ```csharp
 bool PeopleSet(object properties)
 bool PeopleSet(object distinctId, object properties)
@@ -117,7 +117,7 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
     }
 }
 ```
-####People Set Once
+#### People Set Once
 ```csharp
 bool PeopleSetOnce(object properties)
 bool PeopleSetOnce(object distinctId, object properties)
@@ -146,7 +146,7 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
     }
 }
 ```
-####People Add
+#### People Add
 ```csharp
 bool PeopleAdd(object properties)
 bool PeopleAdd(object distinctId, object properties)
@@ -179,7 +179,7 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
     }
 }
 ```
-####People Append
+#### People Append
 ```csharp
 bool PeopleAppend(object properties)
 bool PeopleAppend(object distinctId, object properties)
@@ -211,7 +211,7 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
     }
 }
 ```
-####People Union
+#### People Union
 ```csharp
 bool PeopleUnion(object properties)
 bool PeopleUnion(object distinctId, object properties)
@@ -244,7 +244,7 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
     }
 }
 ```
-####People Unset
+#### People Unset
 ```csharp
 bool PeopleUnset(IEnumerable<string> propertyNames)
 bool PeopleUnset(object distinctId, IEnumerable<string> propertyNames)
@@ -268,7 +268,7 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
     "$unset": ["Days Overdue"]
 }
 ```
-####People Delete
+#### People Delete
 ```csharp
 bool PeopleDelete(object distinctId)
 Task<bool> PeopleDeleteAsync(object distinctId)
@@ -288,7 +288,7 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
     "$delete": ""
 }
 ```
-####People Track Charge
+#### People Track Charge
 ```csharp
 bool PeopleTrackCharge(object distinctId, decimal amount)
 bool PeopleTrackCharge(object distinctId, decimal amount, DateTime time)
@@ -317,7 +317,7 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
     }
 }
 ```
-####Send
+#### Send
 Using this method you can send one or more messages that you retrieved from `Get*Message` methods. If messages contains both track (Track and Alias) and engage (People*) message types, then they will be divided in 2 batches and will be sent separately. If amount of messages of one type exceeds 50, then messages will be divided in batches and also will be sent separately.
 ```csharp
 SendResult Send(params MixpanelMessage[] messages)
