@@ -1,5 +1,5 @@
 Sometimes you need to add some properties to every message that is sent to Mixpanel. In such case you can use _Super Properties_. 
-##Provide super properties to MixpanelClient
+## Provide super properties to MixpanelClient
 Use `MixpanelClient` constructor to set super properties:
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc", superProperties: new 
@@ -10,7 +10,7 @@ var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc", superProperties:
 ```
 Super properties object is parsed using the same rules as [message data](https://github.com/eealeivan/mixpanel-csharp/wiki/Message-data) passed to other methods.
 
-##Rules
+## Rules
 Super properties are handled differently for different messages. Let's say that we instantiated the following client:
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc", superProperties: new 
@@ -19,7 +19,7 @@ var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc", superProperties:
     ClientVersion = "1.5"
 });
 ```
-####Track
+#### Track
 All valid properties will be added to message. If we run this code:
 ```csharp
 await mc.TrackAsync("Level Complete", new { LevelNumber = 5 });
@@ -36,7 +36,7 @@ Then the following JSON will be sent to Mixpanel:
   }
 }
 ```
-####All other messages (Alias and People*)
+#### All other messages (Alias and People*)
 **Only** ``distinct_id` will be added. Other properties are not valid for these messages. If we run this code:
 ```csharp
 await mc.PeopleSetAsync(new { Level = 5 });
