@@ -1,6 +1,6 @@
 Most `mixpanel-csharp` methods that deal with messages has a `properties` parameter of type `object`. `mixpanel-csharp` do not force you to use some specific type. This is a place where magic happens. You can choose between different types of objects.
-##Valid types for properties parameter
-####Dictionary
+## Valid types for properties parameter
+#### Dictionary
 Just provide an object that inherits from ```IDictionary``` (or preferably ```IDictionary<string, object>```):
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
@@ -22,7 +22,8 @@ mc.PeopleSet(new Dictionary<string, object>
     });
 ```
 **NB!** If you use dictionaries, then [rules for property name formatting](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#custom-property-name-formatting) will be not applied.
-####Anonymous class
+
+#### Anonymous class
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
 mc.Track("Level Complete", new
@@ -32,7 +33,8 @@ mc.Track("Level Complete", new
         LevelName = "First Dungeon"
     });
 ```
-####Normal class
+
+#### Predefined contract
 ```csharp
 class LevelCompletionInfo 
 {
@@ -81,11 +83,11 @@ LevelName | ```MixpanelName``` will be used, the value will be *"Level Name"*
 IgnoredProperty | Ignored because of ```IgnoreDataMember``` attribute
 AnotherIgnoredProperty | ignored because it's not a part of ```DataContract```
 
-##Supported data types
+## Supported data types
 
 Type | Description
 ---- | -----------
-All value types except structs | Check the [list of C# value types] (http://msdn.microsoft.com/en-us/library/bfft1t3c.aspx)
+All value types except structs | Check the [list of C# value types](http://msdn.microsoft.com/en-us/library/bfft1t3c.aspx)
 String | Passed as is
 DateTime | First converted to UTC (if needed). Then converted to string using Mixpanel date format 'YYYY-MM-DDThh:mm:ss' or to unix time.
 Guid | Converted to string using default ```ToString()``` method
