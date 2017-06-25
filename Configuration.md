@@ -27,7 +27,7 @@ Global config | Local config | Action
 **NB!** If you pass a local config to `MixpanelClient` it will NOT override all global config properties, but only those that are set in local config. 
 
 ## Configuration options
-####JSON Serializer
+#### JSON Serializer
 `mixpanel-csharp` uses Microsoft's [JavaScriptSerializer](http://msdn.microsoft.com/en-us/library/system.web.script.serialization.javascriptserializer(v=vs.110).aspx) by [default](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/DefaultJsonSerializer.cs) and it was chosen just to keep the project dependency free. It's **highly recommended** that you use some other(faster) JSON serializer. 
 ```csharp
 // Example: set Json.NET to be default serializer globally
@@ -35,27 +35,26 @@ MixpanelConfig.Global.SerializeJsonFn = JsonConvert.SerializeObject;
 ```
 **NB!** An internal structure for holding message data in `mixpanel-csharp` is `IDictionary<string, object>` that can contain inner dictionaries as well. So if you provide your custom serializer please be sure that it handles nested dictionaries well (for example [`DataContractSerializer`](https://msdn.microsoft.com/en-us/library/system.runtime.serialization.datacontractserializer(v=vs.110).aspx) can't do that properly).
 
-####HTTP POST Method
+#### HTTP POST Method
 All HTTP requests in `mixpanel-csharp` are done only with POST method. You can provide your own implementation, if by some reason [deafult HTTP POST method](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/DefaultHttpClient.cs) is not good for you.
 ```csharp
 // Example: use HttpClient to make HTTP POST requests
+static readonly HttpClient HttpClient = new HttpClient();
+
 MixpanelConfig.Global.AsyncHttpPostFn = async (url, stringContent) =>
 {
-    using (var client = new HttpClient())
+    HttpResponseMessage responseMessage =
+        await HttpClient.PostAsync(url, new StringContent(stringContent));
+    if (!responseMessage.IsSuccessStatusCode)
     {
-        HttpResponseMessage responseMessage =
-            await client.PostAsync(url, new StringContent(stringContent));
-        if (!responseMessage.IsSuccessStatusCode)
-        {
-            return false;
-        }
-
-        string responseContent = await responseMessage.Content.ReadAsStringAsync();
-        return responseContent == "1";
+        return false;
     }
+
+    string responseContent = await responseMessage.Content.ReadAsStringAsync();
+    return responseContent == "1";
 };
 ```
-####Error Logging
+#### Error Logging
 All public methods in `mixpanel-csharp` catch all exceptions and if you do not configure error logging you never know if something is wrong.
 ```csharp
 // Example: provide custom error log method
@@ -66,7 +65,7 @@ public void LogMixpanelErrors(string message, Exception exception)
 
 MixpanelConfig.Global.ErrorLogFn = LogMixpanelErrors;
 ```
-####Custom Property Name Formatting
+#### Custom Property Name Formatting
 You can control how property names are formatted. 
 ```csharp
 // Example: set property name format to be 'TitleCase'
