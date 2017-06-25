@@ -12,14 +12,14 @@ IMixpanelClient mc = MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
 ```
 Notice that `mc` is of type [`IMixpanelClient`](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/IMixpanelClient.cs). It's often better to use interface which allows to have loose coupling and test code more easily.
 
-> If you use portable build then you will need to configure [JSON converter](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#json-serializer) and [HTTP POST method](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#http-post-method) yourself, because there are no suitable built in cross-platform functionality for that. Please check [Configuration](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration) page for details.
+> If you use .NET Standard build then you will need to configure [JSON converter](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#json-serializer) yourself, because there are no suitable built in cross-platform functionality for that. Please check [Configuration](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration) page for details.
 
 #### Configuration
-Default JSON serializer for non-portable builds in `mixpanel-csharp` is [`JavaScriptSerializer`](https://msdn.microsoft.com/en-us/library/system.web.script.serialization.javascriptserializer(v=vs.110).aspx). It was chosen to keep `mixpanel-csharp` dependency free and it's **highly recommended** to substitute it with something more appropriate. In this example we will use Json.NET:
+Default JSON serializer for full .NET builds in `mixpanel-csharp` is [`JavaScriptSerializer`](https://msdn.microsoft.com/en-us/library/system.web.script.serialization.javascriptserializer(v=vs.110).aspx). It was chosen to keep `mixpanel-csharp` dependency free and it's **highly recommended** to substitute it with something more appropriate. In this example we will use Json.NET:
 ```csharp
 MixpanelConfig.Global.SerializeJsonFn = JsonConvert.SerializeObject;
 ```
-You might also want to configure error logging because otherwise all errors will disappear in void. We will use NLog.
+You might also want to configure error logging because otherwise if you have any errors they will disappear in void. Here is an example for NLog.
 ```csharp
 private static readonly Logger MixpanelLogger = LogManager.GetLogger("Mixpanel");
 
@@ -55,7 +55,9 @@ Sending messages like that might be not the best option. It really depends on ar
 
 For that we will use _Get*Message_ and [Send](https://github.com/eealeivan/mixpanel-csharp/wiki/Sending-messages#send) methods. In the next example we will generate the message and add it to some queue and then some other process will read messages from queue and actually send the messages. So your client code might look like that:
 ```csharp
-// Get message but not send it yet
+var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
+
+// Get message but not send it yet (token will be in the message)
 MixpanelMessage msg = mc.GetTrackMessage("Level Complete", new 
 { 
     DistinctId = "12345",
