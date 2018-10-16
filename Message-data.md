@@ -8,7 +8,7 @@ mc.Track("Level Complete", new Dictionary<string, object>
     {
         {"DistinctId", "12345"},
         {"Level Number", 5},
-        {"Level Name": "First Dungeon"}
+        {"Level Name", "First Dungeon"}
     });
 ```
 You can also use constants from [MixpanelProperty](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/MixpanelProperty.cs) when creating dictionaries.
