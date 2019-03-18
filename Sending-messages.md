@@ -2,7 +2,7 @@ There are separate methods for all Mixpanel message types. For each message type
 
 ## Method types
 #### Send message immediately 
-You pass message data and it will immediately send it to Mixpanel. There a synchronous and asynchronous options. The return type is `bool` which indicates if everything went well or not. If return value is `false` that can mean different things: For example, that there was a validation error, or that something failed in `mixpanel-scharp`, or that Mixpanel returned `0` instead of `1` in response. Add [error logging](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#error-logging) or use _Test_ methods for better control.
+You pass message data and it will immediately send it to Mixpanel. There are synchronous and asynchronous options. The return type is `bool` which indicates if everything went well or not. If return value is `false` that can mean different things: For example, that there was a validation error, or that something failed in `mixpanel-scharp`, or that Mixpanel returned `0` instead of `1` in response. Add [error logging](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#error-logging) or use _Test_ methods for better control.
 #### Retrieve a message instance 
 You pass message data and receive a generated [message object](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/MixpanelMessage.cs) that is ready to be serialized and sent to Mixpanel. 
 #### Test a message 
@@ -23,15 +23,14 @@ MixpanelMessageTest TrackTest(string @event, object distinctId, object propertie
 Example:
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
-mc.Track("Level Complete", new {
+await mc.TrackAsync("Level Complete", new {
     DistinctId = "12345",
     Ip = "111.111.111.111",
-    Time = new DateTime(2013, 11, 30, 0, 0, 0, DateTimeKind.Utc),
     LevelNumber = 5,
     LevelName = "Super hard level"
 });
 ```
-JSON that will be sent to `http://api.mixpanel.com/track/`:
+JSON that will be sent to `https://api.mixpanel.com/track/`:
 ```json
 {
   "event": "Level Complete",
@@ -39,12 +38,12 @@ JSON that will be sent to `http://api.mixpanel.com/track/`:
     "token": "e3bc4100330c35722740fb8c6f5abddc",
     "distinct_id": "12345",
     "ip": "111.111.111.111",
-    "time": 1385769600,
     "LevelNumber": 5,
     "LevelName": "Super hard level"
   }
 }
 ```
+
 #### Alias
 ```csharp
 bool Alias(object distinctId, object alias)
@@ -55,9 +54,9 @@ MixpanelMessageTest AliasTest(object distinctId, object alias)
 Example:
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
-mc.Alias("12345", "67890");
+await mc.AliasAsync("12345", "67890");
 ```
-JSON that will be sent to ```http://api.mixpanel.com/track/```:
+JSON that will be sent to ```https://api.mixpanel.com/track/```:
 ```json
 {
     "event": "$create_alias",
@@ -68,6 +67,7 @@ JSON that will be sent to ```http://api.mixpanel.com/track/```:
     }
 }
 ```
+
 #### People Set
 ```csharp
 bool PeopleSet(object properties)
@@ -82,34 +82,28 @@ MixpanelMessageTest PeopleSetTest(object distinctId, object properties)
 Example:
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
-mc.PeopleSet(new {
+await mc.PeopleSetAsync(new {
     DistinctId = "12345",
     Ip = "111.111.111.111",
-    Time = new DateTime(2013, 11, 30, 0, 0, 0, DateTimeKind.Utc),
-    IgnoreTime = true,
     FirstName = "Darth",
     LastName = "Vader",
     Name = "Darth Vader",
-    Created = new DateTime(2014, 10, 22, 0, 0, 0, DateTimeKind.Utc),
     Email = "darth.vader@gmail.com",
     Phone = "123456",
     Sex = "M",
     Kills = 215
 });
 ```
-JSON that will be sent to ```http://api.mixpanel.com/engage/```:
+JSON that will be sent to ```https://api.mixpanel.com/engage/```:
 ```json
 {
     "$token": "e3bc4100330c35722740fb8c6f5abddc",
     "$distinct_id": "12345",
     "$ip": "111.111.111.111",
-    "$time": 1385769600,
-    "$ignore_time": true,
     "$set": {
         "$first_name": "Darth",
         "$last_name": "Vader",
         "$name": "Darth Vader",
-        "$created": "2014-10-22T00:00:00",
         "$email": "darth.vader@gmail.com",
         "$phone": "123456",
         "Sex": "M",
@@ -117,6 +111,7 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
     }
 }
 ```
+
 #### People Set Once
 ```csharp
 bool PeopleSetOnce(object properties)
@@ -133,16 +128,16 @@ Example:
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
 mc.PeopleSetOnce(new {
     DistinctId = "12345",
-    FirstLogin = new DateTime(2014, 10, 22, 0, 0, 0, DateTimeKind.Utc)
+    FirstLogin = new DateTime(2018, 10, 22, 0, 0, 0, DateTimeKind.Utc)
 });
 ```
-JSON that will be sent to ```http://api.mixpanel.com/engage/```:
+JSON that will be sent to ```https://api.mixpanel.com/engage/```:
 ```json
 {
     "$token": "e3bc4100330c35722740fb8c6f5abddc",
     "$distinct_id": "12345",
     "$set_once": {
-        "FirstLogin": "2014-10-22T00:00:00"
+        "FirstLogin": "2018-10-22T00:00:00"
     }
 }
 ```
