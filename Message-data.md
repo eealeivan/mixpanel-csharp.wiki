@@ -1,20 +1,22 @@
-Most `mixpanel-csharp` methods that deal with messages has a `properties` parameter of type `object`. `mixpanel-csharp` do not force you to use some specific type. This is a place where magic happens. You can choose between different types of objects.
+Most `mixpanel-csharp` methods that deal with messages has a `properties` parameter of type `object`. `mixpanel-csharp` do not force you to use some specific type so you can choose the format that better suits your needs.
+
 ## Valid types for properties parameter
+
 #### Dictionary
 Just provide an object that inherits from ```IDictionary``` (or preferably ```IDictionary<string, object>```):
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
-mc.Track("Level Complete", new Dictionary<string, object>
+await mc.TrackAsync("Level Complete", new Dictionary<string, object>
     {
         {"DistinctId", "12345"},
         {"Level Number", 5},
         {"Level Name", "First Dungeon"}
     });
 ```
-You can also use constants from [MixpanelProperty](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/MixpanelProperty.cs) when creating dictionaries.
+You can also use constants from [MixpanelProperty](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/MixpanelProperty.cs) as keys.
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
-mc.PeopleSet(new Dictionary<string, object>
+await mc.PeopleSetAsync(new Dictionary<string, object>
     {
         {MixpanelProperty.DistinctId, "12345"},
         {MixpanelProperty.FirstName, "Darth"},
@@ -26,7 +28,7 @@ mc.PeopleSet(new Dictionary<string, object>
 #### Anonymous class
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
-mc.Track("Level Complete", new
+await mc.TrackAsync("Level Complete", new
     {
         DistinctId = "12345",
         LevelNumber = 5,
@@ -34,7 +36,7 @@ mc.Track("Level Complete", new
     });
 ```
 
-#### Predefined contract
+#### Normal class
 ```csharp
 class LevelCompletionInfo 
 {
@@ -44,7 +46,7 @@ class LevelCompletionInfo
 }
 
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
-mc.Track("Level Complete", new LevelCompletionInfo
+await mc.TrackAsync("Level Complete", new LevelCompletionInfo
     {
         DistinctId = "12345",
         LevelNumber = 5,
