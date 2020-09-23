@@ -9,7 +9,7 @@ MixpanelClient(MixpanelConfig config = null, object superProperties = null)
 Mostly you will use first option because `token` is a required property for all messages. Second constructor should be used when you are using only [`Send/SendAsync`](https://github.com/eealeivan/mixpanel-csharp/wiki/Sending-messages#send) methods, because in this case `token` is already contained in messages. For now we will not provide `config` and `superProperties` parameters. You can read about them in corresponding wiki pages.
 
 ```csharp
-IMixpanelClient mc = MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
+IMixpanelClient mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
 ```
 
 #### Configuration
