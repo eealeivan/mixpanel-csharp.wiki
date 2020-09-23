@@ -37,7 +37,7 @@ Then the following JSON will be sent to Mixpanel:
 }
 ```
 #### All other messages (Alias and People*)
-**Only** ``distinct_id` will be added. Other properties are not valid for these messages. If we run this code:
+**Only** ``distinct_id`` will be added. Other properties are not valid for these messages. If we run this code:
 ```csharp
 await mc.PeopleSetAsync(new { Level = 5 });
 ```
