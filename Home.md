@@ -6,14 +6,14 @@ There are two constructors in [`MixpanelClient`](https://github.com/eealeivan/mi
 MixpanelClient(string token, MixpanelConfig config = null, object superProperties = null)
 MixpanelClient(MixpanelConfig config = null, object superProperties = null)
 ```
-Mostly you will use first option because `token` is a required property for all messages. Second constructor should be used when you are using only [`Send/SendAsync`](https://github.com/eealeivan/mixpanel-csharp/wiki/Sending-messages#send) methods, because in this case `token` is already contained in messages. For now we will not provide `config` and `superProperties` parameters. You can read about them in corresponding wiki pages.
+Mostly you will use first option because `token` is a required property for all messages. Second constructor should be used when you are using only [`SendAsync`](https://github.com/eealeivan/mixpanel-csharp/wiki/Sending-messages#send) method, because in this case `token` is already set in the messages. For now we will not provide `config` and `superProperties` parameters. You can read about them in the corresponding wiki pages.
 
 ```csharp
 IMixpanelClient mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
 ```
 
 #### Configuration
-There are rich configuration options in `mixpanel-csharp` but the most obvious one is to configure the logging of errors. Here is an example for NLog.
+There are rich configuration options in `mixpanel-csharp` but the most obvious one is to configure the logging of the errors. Here is an example for NLog.
 ```csharp
 private static readonly Logger MixpanelLogger = LogManager.GetLogger("Mixpanel");
 
@@ -46,9 +46,9 @@ This will send the following JSON to Mixpanel:
 ```
 As you can see `mixpanel-csharp` made all dirty work for you. `DistinctId` is renamed to `distinct_id`, `Duration` value is renamed to `$duration` and converted to seconds.
 
-Sending messages like that might be not the best option, but it really depends on architecture of your system. `mixpanel-csharp` gives you an alternative option. You can first generate the messages and then send them from another thread or maybe even from another machine. 
+Sending messages like that might be not the best option, but it really depends on the architecture of your system. `mixpanel-csharp` gives you an alternative option. You can first generate the messages and then send them from another thread or maybe even from another machine. 
 
-For that we will use _Get*Message_ and [Send/SendAsync](https://github.com/eealeivan/mixpanel-csharp/wiki/Sending-messages#send) methods. In the next example we will generate the message and add it to some queue and then some other process will read messages from queue and actually send the messages. So your client code might look like that:
+For that we will use _Get*Message_ and [SendAsync](https://github.com/eealeivan/mixpanel-csharp/wiki/Sending-messages#send) methods. In the next example we will generate the message and add it to some queue and then some other process will read messages from the queue and actually send the messages. So your client code might look like that:
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
 
@@ -95,7 +95,7 @@ MixpanelMessage msg3 = mc.GetPeopleSetMessage(new
     Level = 3
 });
 
-SendResult result = await mc.SendAsync(msg1, msg2, msg3);
+SendResult result = await mc.SendAsync(new [] { msg1, msg2, msg3 });
 ```
 There are three messages but only two requests will be performed.
 
