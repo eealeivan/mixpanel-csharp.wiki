@@ -3,7 +3,7 @@ Most `mixpanel-csharp` methods that deal with messages has a `properties` parame
 ## Valid types for properties parameter
 
 #### Dictionary
-Just provide an object that inherits from ```IDictionary``` (or preferably ```IDictionary<string, object>```):
+Just provide an object that implements ```IDictionary``` (or preferably ```IDictionary<string, object>```):
 ```csharp
 var mc = new MixpanelClient("e3bc4100330c35722740fb8c6f5abddc");
 await mc.TrackAsync("Level Complete", new Dictionary<string, object>
@@ -92,5 +92,7 @@ Type | Description
 All value types except structs | Check the [list of C# value types](http://msdn.microsoft.com/en-us/library/bfft1t3c.aspx)
 String | Passed as is
 DateTime | First converted to UTC (if needed). Then converted to string using Mixpanel date format 'YYYY-MM-DDThh:mm:ss' or to unix time.
-Guid | Converted to string using default ```ToString()``` method
+TimeSpan | Converted to string using the default ```ToString()``` method
+Guid | Converted to string using the default ```ToString()``` method
+[IPAddress](https://learn.microsoft.com/en-us/dotnet/api/system.net.ipaddress?view=net-7.0) | Converted to string using the default ```ToString()``` method
 IEnumerable | Converted to Mixpanel list, if items are of supported types listed above
