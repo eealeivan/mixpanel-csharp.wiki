@@ -2,7 +2,7 @@ There are separate methods for all Mixpanel message types. For each message type
 
 ## Method types
 #### Send message immediately 
-You pass message data and it will immediately send it to Mixpanel. There are synchronous and asynchronous options. The return type is `bool` which indicates if everything went well or not. If return value is `false` that can mean different things: For example, that there was a validation error, or that something failed in `mixpanel-scharp`, or that Mixpanel returned `0` instead of `1` in response. Add [error logging](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#error-logging) or use _Test_ methods for better control.
+You pass message data and it will immediately send it to Mixpanel. The return type is `bool` which indicates if everything went well or not. If return value is `false` that can mean different things: For example, that there was a validation error, or that something failed in `mixpanel-scharp`, or that Mixpanel returned `0` instead of `1` in response. Add [error logging](https://github.com/eealeivan/mixpanel-csharp/wiki/Configuration#error-logging) or use _Test_ methods for better control.
 #### Retrieve a message instance 
 You pass message data and receive a generated [message object](https://github.com/eealeivan/mixpanel-csharp/blob/master/src/Mixpanel/Mixpanel/MixpanelMessage.cs) that is ready to be serialized and sent to Mixpanel. 
 #### Test a message 
@@ -11,10 +11,8 @@ You pass a message data and receive an [object](https://github.com/eealeivan/mix
 ## Methods
 #### Track
 ```csharp
-bool Track(string @event, object properties)
-bool Track(string @event, object distinctId, object properties)
-Task<bool> TrackAsync(string @event, object properties)
-Task<bool> TrackAsync(string @event, object distinctId, object properties)
+Task<bool> TrackAsync(string @event, object properties, CancellationToken cancellationToken)
+Task<bool> TrackAsync(string @event, object distinctId, object properties, CancellationToken cancellationToken)
 MixpanelMessage GetTrackMessage(string @event, object properties)
 MixpanelMessage GetTrackMessage(string @event, object distinctId, object properties)
 MixpanelMessageTest TrackTest(string @event, object properties)
@@ -46,10 +44,12 @@ JSON that will be sent to `https://api.mixpanel.com/track/`:
 
 #### Alias
 ```csharp
-bool Alias(object distinctId, object alias)
-Task<bool> AliasAsync(object distinctId, object alias)
+Task<bool> AliasAsync(object alias, CancellationToken cancellationToken)
+Task<bool> AliasAsync(object distinctId, object alias, CancellationToken cancellationToken)
+MixpanelMessage GetAliasMessage(object alias)
 MixpanelMessage GetAliasMessage(object distinctId, object alias)
 MixpanelMessageTest AliasTest(object distinctId, object alias)
+MixpanelMessageTest AliasTest(object alias)
 ```
 Example:
 ```csharp
@@ -70,10 +70,8 @@ JSON that will be sent to ```https://api.mixpanel.com/track/```:
 
 #### People Set
 ```csharp
-bool PeopleSet(object properties)
-bool PeopleSet(object distinctId, object properties)
-Task<bool> PeopleSetAsync(object properties)
-Task<bool> PeopleSetAsync(object distinctId, object properties)
+Task<bool> PeopleSetAsync(object properties, CancellationToken cancellationToken)
+Task<bool> PeopleSetAsync(object distinctId, object properties, CancellationToken cancellationToken)
 MixpanelMessage GetPeopleSetMessage(object properties)
 MixpanelMessage GetPeopleSetMessage(object distinctId, object properties)
 MixpanelMessageTest PeopleSetTest(object properties)
@@ -114,10 +112,8 @@ JSON that will be sent to ```https://api.mixpanel.com/engage/```:
 
 #### People Set Once
 ```csharp
-bool PeopleSetOnce(object properties)
-bool PeopleSetOnce(object distinctId, object properties)
-Task<bool> PeopleSetOnceAsync(object properties);
-Task<bool> PeopleSetOnceAsync(object distinctId, object properties)
+Task<bool> PeopleSetOnceAsync(object properties, CancellationToken cancellationToken);
+Task<bool> PeopleSetOnceAsync(object distinctId, object properties, CancellationToken cancellationToken)
 MixpanelMessage GetPeopleSetOnceMessage(object properties)
 MixpanelMessage GetPeopleSetOnceMessage(object distinctId, object properties)
 MixpanelMessageTest PeopleSetOnceTest(object properties)
@@ -143,10 +139,8 @@ JSON that will be sent to ```https://api.mixpanel.com/engage/```:
 ```
 #### People Add
 ```csharp
-bool PeopleAdd(object properties)
-bool PeopleAdd(object distinctId, object properties)
-Task<bool> PeopleAddAsync(object properties)
-Task<bool> PeopleAddAsync(object distinctId, object properties)
+Task<bool> PeopleAddAsync(object properties, CancellationToken cancellationToken)
+Task<bool> PeopleAddAsync(object distinctId, object properties, CancellationToken cancellationToken)
 MixpanelMessage GetPeopleAddMessage(object properties)
 MixpanelMessage GetPeopleAddMessage(object distinctId, object properties)
 MixpanelMessageTest PeopleAddTest(object properties)
@@ -176,10 +170,8 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
 ```
 #### People Append
 ```csharp
-bool PeopleAppend(object properties)
-bool PeopleAppend(object distinctId, object properties)
-Task<bool> PeopleAppendAsync(object properties)
-Task<bool> PeopleAppendAsync(object distinctId, object properties)
+Task<bool> PeopleAppendAsync(object properties, CancellationToken cancellationToken)
+Task<bool> PeopleAppendAsync(object distinctId, object properties, CancellationToken cancellationToken)
 MixpanelMessage GetPeopleAppendMessage(object properties)
 MixpanelMessage GetPeopleAppendMessage(object distinctId, object properties)
 MixpanelMessageTest PeopleAppendTest(object properties)
@@ -208,10 +200,8 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
 ```
 #### People Union
 ```csharp
-bool PeopleUnion(object properties)
-bool PeopleUnion(object distinctId, object properties)
-Task<bool> PeopleUnionAsync(object properties)
-Task<bool> PeopleUnionAsync(object distinctId, object properties)
+Task<bool> PeopleUnionAsync(object properties, CancellationToken cancellationToken)
+Task<bool> PeopleUnionAsync(object distinctId, object properties, CancellationToken cancellationToken)
 MixpanelMessage GetPeopleUnionMessage(object properties)
 MixpanelMessage GetPeopleUnionMessage(object distinctId, object properties)
 MixpanelMessageTest PeopleUnionTest(object properties)
@@ -241,10 +231,8 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
 ```
 #### People Unset
 ```csharp
-bool PeopleUnset(IEnumerable<string> propertyNames)
-bool PeopleUnset(object distinctId, IEnumerable<string> propertyNames)
-Task<bool> PeopleUnsetAsync(IEnumerable<string> propertyNames)
-Task<bool> PeopleUnsetAsync(object distinctId, IEnumerable<string> propertyNames)
+Task<bool> PeopleUnsetAsync(IEnumerable<string> propertyNames, CancellationToken cancellationToken)
+Task<bool> PeopleUnsetAsync(object distinctId, IEnumerable<string> propertyNames, CancellationToken cancellationToken)
 MixpanelMessage GetPeopleUnsetMessage(IEnumerable<string> propertyNames)
 MixpanelMessage GetPeopleUnsetMessage(object distinctId, IEnumerable<string> propertyNames)
 MixpanelMessageTest PeopleUnsetTest(IEnumerable<string> propertyNames)
@@ -265,10 +253,12 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
 ```
 #### People Delete
 ```csharp
-bool PeopleDelete(object distinctId)
-Task<bool> PeopleDeleteAsync(object distinctId)
-MixpanelMessage GetPeopleDeleteMessage(object distinctId)
-MixpanelMessageTest PeopleDeleteTest(object distinctId)
+Task<bool> PeopleDeleteAsync(bool ignoreAlias = false, CancellationToken cancellationToken)
+Task<bool> PeopleDeleteAsync(object distinctId, bool ignoreAlias = false, CancellationToken cancellationToken)
+MixpanelMessage GetPeopleDeleteMessage(bool ignoreAlias = false)
+MixpanelMessage GetPeopleDeleteMessage(object distinctId, bool ignoreAlias = false)
+MixpanelMessageTest PeopleDeleteTest(bool ignoreAlias = false)
+MixpanelMessageTest PeopleDeleteTest(object distinctId, bool ignoreAlias = false)
 ```
 Example:
 ```csharp
@@ -285,13 +275,17 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
 ```
 #### People Track Charge
 ```csharp
-bool PeopleTrackCharge(object distinctId, decimal amount)
-bool PeopleTrackCharge(object distinctId, decimal amount, DateTime time)
-Task<bool> PeopleTrackChargeAsync(object distinctId, decimal amount)
-Task<bool> PeopleTrackChargeAsync(object distinctId, decimal amount, DateTime time)
+Task<bool> PeopleTrackChargeAsync(decimal amount, CancellationToken cancellationToken)
+Task<bool> PeopleTrackChargeAsync(object distinctId, decimal amount, CancellationToken cancellationToken)
+Task<bool> PeopleTrackChargeAsync(decimal amount, DateTime time, CancellationToken cancellationToken)
+Task<bool> PeopleTrackChargeAsync(object distinctId, decimal amount, DateTime time, CancellationToken cancellationToken)
+MixpanelMessage GetPeopleTrackChargeMessage(decimal amount)
 MixpanelMessage GetPeopleTrackChargeMessage(object distinctId, decimal amount)
+MixpanelMessage GetPeopleTrackChargeMessage(decimal amount, DateTime time)
 MixpanelMessage GetPeopleTrackChargeMessage(object distinctId, decimal amount, DateTime time)
+MixpanelMessageTest PeopleTrackChargeTest(decimal amount)
 MixpanelMessageTest PeopleTrackChargeTest(object distinctId, decimal amount)
+MixpanelMessageTest PeopleTrackChargeTest(decimal amount, DateTime time)
 MixpanelMessageTest PeopleTrackChargeTest(object distinctId, decimal amount, DateTime time)
 ```
 Example:
@@ -315,10 +309,6 @@ JSON that will be sent to ```http://api.mixpanel.com/engage/```:
 #### Send
 Using this method you can send one or more messages that you retrieved from `Get*Message` methods. If messages contains both track (Track and Alias) and engage (People*) message types, then they will be divided in 2 batches and will be sent separately. If amount of messages of one type exceeds 50, then messages will be divided in batches and also will be sent separately.
 ```csharp
-SendResult Send(params MixpanelMessage[] messages)
-SendResult Send(IEnumerable<MixpanelMessage> messages)
-Task<SendResult> SendAsync(params MixpanelMessage[] messages)
-Task<SendResult> SendAsync(IEnumerable<MixpanelMessage> messages)
+Task<SendResult> SendAsync(IEnumerable<MixpanelMessage> messages, CancellationToken cancellationToken)
 ReadOnlyCollection<MixpanelBatchMessageTest> SendTest(IEnumerable<MixpanelMessage> messages)
-ReadOnlyCollection<MixpanelBatchMessageTest> SendTest(params MixpanelMessage[] messages)
 ```
